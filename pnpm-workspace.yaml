@@ -4,8 +4,8 @@ allowBuilds:
   "@resvg/resvg-js": true
 
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  vitest: 5.1.1
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vitest: 5.1.2
   yaml: ">=2.8.3"
   # Security floors for transitive dependencies.
   "cross-spawn@>=7.0.0 <7.1.1": ^7.1.1
