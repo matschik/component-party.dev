@@ -4,17 +4,17 @@ inputs:
   node-version:
     description: "Node.js version to use"
     required: false
-    default: "26.12.0"
+    default: "26.14.0"
   pnpm-version:
     description: "pnpm version to use"
     required: false
-    default: "12.8.1"
+    default: "12.28.0"
 
 runs:
   using: "composite"
   steps:
     - name: Setup PNPM
-      uses: pnpm/action-setup@v6.1.0
+      uses: pnpm/action-setup@v6.1.1
       with:
         version: ${{ inputs.pnpm-version }}
         run_install: false

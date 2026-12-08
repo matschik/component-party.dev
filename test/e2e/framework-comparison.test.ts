@@ -20,17 +20,16 @@ test.describe("Framework Comparison", () => {
     // Add another framework using test ID
     const svelteButton = page.getByTestId("framework-button-svelte5");
     await expect(svelteButton).toBeVisible();
+    // A click dispatched before hydration is lost, so wait for the client bundle to settle
+    await page.waitForLoadState("networkidle");
     // dispatchEvent bypasses Playwright's navigation wait that hangs on SvelteKit goto()
     await svelteButton.dispatchEvent("click");
 
     // Should now have 3 frameworks selected
-    const selectedFrameworks = await page.getAttribute(
-      "[data-framework-id-selected-list]",
+    await expect(page.locator("[data-framework-id-selected-list]")).toHaveAttribute(
       "data-framework-id-selected-list",
+      /^(?=.*\breact\b)(?=.*\bvue3\b)(?=.*\bsvelte5\b)/,
     );
-    expect(selectedFrameworks).toContain("react");
-    expect(selectedFrameworks).toContain("vue3");
-    expect(selectedFrameworks).toContain("svelte5");
   });
 
   test("should display code snippets for multiple frameworks", async ({ page }) => {
