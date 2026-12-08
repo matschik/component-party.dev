@@ -13,3 +13,7 @@ overrides:
   "fflate@>=0.7.0 <0.7.5": ^0.7.5
   "minimatch@>=7.0.0 <11.0.10": ^11.0.10
   "ws@>=8.0.0 <8.23.0": 8.23.0
+
+permissions:
+  void:
+    skills: false
