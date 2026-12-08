@@ -75,15 +75,8 @@ test.describe("Integration Tests", () => {
   });
 
   test("should maintain state across page reloads", async ({ page }) => {
-    // Select specific frameworks
-    const vueButton = page.getByTestId("framework-button-vue3");
-    await expect(vueButton).toBeVisible();
-    await vueButton.dispatchEvent("click");
-
-    // Wait for the framework to be selected and saved
-    await helpers.waitForFrameworksToLoad();
-    const selectedFrameworksBeforeReload = await helpers.getSelectedFrameworks();
-    expect(selectedFrameworksBeforeReload).toContain("vue3");
+    // Select Vue and wait until the selection is applied
+    await helpers.selectFramework("vue3");
 
     // Reload the page
     await page.reload();

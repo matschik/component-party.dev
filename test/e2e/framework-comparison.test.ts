@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { clickWhenHydrated } from "./utils/test-helpers";
 
 test.describe("Framework Comparison", () => {
   test("should display versus mode for a comparison URL", async ({ page }) => {
@@ -20,17 +21,13 @@ test.describe("Framework Comparison", () => {
     // Add another framework using test ID
     const svelteButton = page.getByTestId("framework-button-svelte5");
     await expect(svelteButton).toBeVisible();
-    // dispatchEvent bypasses Playwright's navigation wait that hangs on SvelteKit goto()
-    await svelteButton.dispatchEvent("click");
+    await clickWhenHydrated(page, svelteButton);
 
     // Should now have 3 frameworks selected
-    const selectedFrameworks = await page.getAttribute(
-      "[data-framework-id-selected-list]",
+    await expect(page.locator("[data-framework-id-selected-list]")).toHaveAttribute(
       "data-framework-id-selected-list",
+      /^(?=.*\breact\b)(?=.*\bvue3\b)(?=.*\bsvelte5\b)/,
     );
-    expect(selectedFrameworks).toContain("react");
-    expect(selectedFrameworks).toContain("vue3");
-    expect(selectedFrameworks).toContain("svelte5");
   });
 
   test("should display code snippets for multiple frameworks", async ({ page }) => {
@@ -40,7 +37,7 @@ test.describe("Framework Comparison", () => {
     // Select Vue in addition to the default React + Svelte 5
     const vueButton = page.getByTestId("framework-button-vue3");
     await expect(vueButton).toBeVisible();
-    await vueButton.dispatchEvent("click");
+    await clickWhenHydrated(page, vueButton);
 
     // Wait for content to load
     await expect(page.locator('[data-testid^="snippet-"]').first()).toBeVisible({
@@ -69,7 +66,7 @@ test.describe("Framework Comparison", () => {
     // Add Angular — its snippet chunk will be requested and aborted.
     const angularButton = page.getByTestId("framework-button-angularClassic");
     await expect(angularButton).toBeVisible();
-    await angularButton.dispatchEvent("click");
+    await clickWhenHydrated(page, angularButton);
 
     // The error state must surface for at least one Angular snippet.
     const errorSnippets = page.locator('[data-testid^="error-snippet-angularClassic"]');

@@ -1,4 +1,22 @@
-import { type Page, expect } from "@playwright/test";
+import { type Locator, type Page, expect } from "@playwright/test";
+
+/**
+ * Clicks once the page is hydrated. A click dispatched before Svelte attaches
+ * its handlers is lost. dispatchEvent fires the click without blocking on the
+ * navigation SvelteKit's goto() starts.
+ */
+export async function clickWhenHydrated(page: Page, target: Locator) {
+  await waitForHydration(page);
+  await target.dispatchEvent("click");
+}
+
+/**
+ * The prerendered HTML shows the default selection. The selection from the URL
+ * or from localStorage only appears once the page is hydrated.
+ */
+export async function waitForHydration(page: Page) {
+  await expect(page.locator("html[data-hydrated]")).toBeAttached();
+}
 
 export class TestHelpers {
   constructor(private page: Page) {}
@@ -21,6 +39,7 @@ export class TestHelpers {
   }
 
   async getSelectedFrameworks(): Promise<string[]> {
+    await waitForHydration(this.page);
     const selectedFrameworks = await this.page.getAttribute(
       "[data-framework-id-selected-list]",
       "data-framework-id-selected-list",
@@ -31,9 +50,8 @@ export class TestHelpers {
   async selectFramework(frameworkId: string) {
     const button = this.page.getByTestId(`framework-button-${frameworkId}`);
     await expect(button).toBeVisible();
-    // Use dispatchEvent to fire the click without blocking on SvelteKit's goto() call.
     // After the click, wait for Svelte to update the DOM attribute before proceeding.
-    await button.dispatchEvent("click");
+    await clickWhenHydrated(this.page, button);
     await this.page.waitForFunction(
       (id) => {
         const el = document.querySelector("[data-framework-id-selected-list]");
@@ -47,7 +65,7 @@ export class TestHelpers {
   async deselectFramework(frameworkId: string) {
     const button = this.page.getByTestId(`framework-button-${frameworkId}`);
     await expect(button).toBeVisible();
-    await button.dispatchEvent("click");
+    await clickWhenHydrated(this.page, button);
     await this.page.waitForFunction(
       (id) => {
         const el = document.querySelector("[data-framework-id-selected-list]");
@@ -62,7 +80,7 @@ export class TestHelpers {
   async toggleFramework(frameworkId: string) {
     const button = this.page.getByTestId(`framework-button-${frameworkId}`);
     await expect(button).toBeVisible();
-    await button.dispatchEvent("click");
+    await clickWhenHydrated(this.page, button);
   }
 
   async selectFrameworks(frameworkIds: string[]) {
