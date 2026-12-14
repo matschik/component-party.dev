@@ -336,6 +336,20 @@ export const frameworkVersions: FrameworkVersion[] = [
     mainPackageName: "@effect/ui",
     releaseDate: "2026-11-15",
   },
+  {
+    id: "vueJsxVapor",
+    family: "vueJsxVapor",
+    title: "Vue JSX Vapor",
+    img: "framework/vue.svg",
+    playgroundURL: "https://repl.vuejsx.dev/",
+    documentationURL: "https://vuejsx.dev/",
+    filesSorter(files) {
+      return sortAllFilenames(files, ["index.html", "main.jsx", "App.jsx"]);
+    },
+    repositoryLink: "https://github.com/vuejs/vue-jsx-vapor",
+    mainPackageName: "vue-jsx-vapor",
+    releaseDate: "2024-01-13",
+  },
 ];
 
 export const frameworks: Framework[] = [
@@ -353,6 +367,7 @@ export const frameworks: Framework[] = [
   { id: "marko", name: "Marko", latestStable: "marko" },
   { id: "ripple", name: "Ripple", latestStable: "ripple" },
   { id: "effectUi", name: "Effect UI", latestStable: "effectUi" },
+  { id: "vueJsxVapor", name: "Vue JSX Vapor", latestStable: "vueJsxVapor" },
 ];
 
 /**
