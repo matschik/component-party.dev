@@ -113,7 +113,7 @@
           </button>
           <ul>
             {#each snippets.filter((s: any) => s.sectionId === section.sectionId) as snippet (snippet.snippetId)}
-              {@const snippetPathId = section.sectionId + "." + snippet.snippetId}
+              {const snippetPathId = $derived(section.sectionId + "." + snippet.snippetId)}
               <li>
                 <button
                   class={[

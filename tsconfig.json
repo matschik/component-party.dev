@@ -16,6 +16,7 @@
     "noFallthroughCasesInSwitch": true,
     "noEmit": true
   },
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper", "include": ["src/**/*"] }],
   "include": ["src", "test", "build", "scripts", "types", "*.ts"],
   "exclude": ["src/service-worker"]
 }

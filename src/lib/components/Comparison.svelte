@@ -358,8 +358,8 @@
 
                 <div class="space-y-8 mt-2">
                   {#each snippets.filter((s) => s.sectionId === section.sectionId) as snippet (snippet.snippetId)}
-                    {@const snippetPathId = section.sectionId + "." + snippet.snippetId}
-                    {@const upgradeDiff = activeUpgradeDiffs?.[snippet.snippetId]}
+                    {const snippetPathId = $derived(section.sectionId + "." + snippet.snippetId)}
+                    {const upgradeDiff = $derived(activeUpgradeDiffs?.[snippet.snippetId])}
                     <div
                       class="snippet-cv"
                       style={`contain-intrinsic-size: auto ${snippetIntrinsicHeight(snippet.snippetId)}px`}
@@ -388,8 +388,8 @@
                         <a href={"#" + snippetPathId} aria-hidden="true" tabindex="-1"> # </a>
                       </h3>
                       {#if upgradeDiff && !upgradeDiff.changed}
-                        {@const [olderId, newerId] = frameworkIdsSelectedArr}
-                        {@const newerSnippet = findSnippet(newerId, snippet.snippetId)}
+                        {const [olderId, newerId] = $derived(frameworkIdsSelectedArr)}
+                        {const newerSnippet = $derived(findSnippet(newerId, snippet.snippetId))}
                         <div class="mt-2" data-testid={`unchanged-snippet-${snippet.snippetId}`}>
                           <div class="flex flex-wrap justify-between items-center gap-3">
                             <p class="m-0 flex flex-wrap items-center gap-x-2">
@@ -400,8 +400,10 @@
                             </p>
                             <div class="flex items-center gap-2">
                               {#each [olderId, newerId] as versionId (versionId)}
-                                {@const version = matchFrameworkId(versionId)}
-                                {@const versionSnippet = findSnippet(versionId, snippet.snippetId)}
+                                {const version = $derived(matchFrameworkId(versionId))}
+                                {const versionSnippet = $derived(
+                                  findSnippet(versionId, snippet.snippetId),
+                                )}
                                 {#if version && versionSnippet}
                                   <a
                                     href={versionSnippet.snippetEditHref}
@@ -448,14 +450,18 @@
                           class="grid grid-cols-1 xl:grid-cols-2 gap-y-4 xl:gap-y-8 gap-x-10 mt-2"
                         >
                           {#each frameworkIdsSelectedArr as frameworkId (frameworkId)}
-                            {@const framework = matchFrameworkId(frameworkId)}
-                            {@const frameworkSnippet = snippetsByFrameworkId
-                              .get(frameworkId)
-                              ?.find((s: FrameworkSnippet) => s.snippetId === snippet.snippetId)}
-                            {@const frameworkSnippetIsLoading =
-                              snippetsByFrameworkIdLoading.has(frameworkId)}
-                            {@const frameworkSnippetIsError =
-                              snippetsByFrameworkIdError.has(frameworkId)}
+                            {const framework = $derived(matchFrameworkId(frameworkId))}
+                            {const frameworkSnippet = $derived(
+                              snippetsByFrameworkId
+                                .get(frameworkId)
+                                ?.find((s: FrameworkSnippet) => s.snippetId === snippet.snippetId),
+                            )}
+                            {const frameworkSnippetIsLoading = $derived(
+                              snippetsByFrameworkIdLoading.has(frameworkId),
+                            )}
+                            {const frameworkSnippetIsError = $derived(
+                              snippetsByFrameworkIdError.has(frameworkId),
+                            )}
 
                             {#if framework}
                               <div
@@ -566,9 +572,9 @@
                                           <div
                                             class="h-3.5 rounded-full bg-gray-700 max-w-[330px] mb-2.5"
                                           ></div>
-                                          <span class="sr-only" data-testid="loading-text"
-                                            >Loading...</span
-                                          >
+                                          <span class="sr-only" data-testid="loading-text">
+                                            Loading...
+                                          </span>
                                         </div>
                                       </div>
                                     </div>
