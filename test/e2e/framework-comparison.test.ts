@@ -33,6 +33,20 @@ test.describe("Framework Comparison", () => {
     expect(selectedFrameworks).toContain("svelte5");
   });
 
+  test("should keep the section hash in the URL when toggling a framework", async ({ page }) => {
+    await page.goto("/compare/react-vs-vue3/");
+    // Clicks made before hydration are lost
+    await page.waitForLoadState("networkidle");
+
+    await page.locator("aside").getByRole("button", { name: "Minimal template" }).click();
+    await expect(page).toHaveURL("/compare/react-vs-vue3/#templating.minimal-template");
+
+    await page.getByTestId("framework-button-svelte5").dispatchEvent("click");
+    await expect(page).toHaveURL(
+      "/compare/react-vs-vue3/?f=react-vue3-svelte5#templating.minimal-template",
+    );
+  });
+
   test("should display code snippets for multiple frameworks", async ({ page }) => {
     await page.goto("/");
     await page.waitForSelector('[data-testid="framework-selection-bar"]');
