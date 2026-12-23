@@ -4,12 +4,21 @@ allowBuilds:
   "@resvg/resvg-js": true
 
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
-  vitest: 5.1.1
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vitest: 5.1.2
   yaml: ">=2.8.3"
   # Security floors for transitive dependencies.
+  # svgo 4.1 asks for css-select 6, which brings the vulnerable css-what 7 and domutils 3.
+  "css-select@<7.0.0": ^7.0.0
+  "css-what@<8.1.0": ^8.1.0
+  "domutils@<4.1.0": ^4.1.0
   "cross-spawn@>=7.0.0 <7.1.1": ^7.1.1
   "esbuild@<0.25.0": ^0.25.0
   "fflate@>=0.7.0 <0.7.5": ^0.7.5
   "minimatch@>=7.0.0 <11.0.10": ^11.0.10
   "ws@>=8.0.0 <8.23.0": 8.23.0
+
+# Deny the agent skills that these packages ship; the repository keeps its own setup.
+permissions:
+  void:
+    skills: false
