@@ -97,7 +97,9 @@
   onclick={onButtonClick}
 >
   <span class="flex items-center px-3 sm:space-x-2">
-    <span class="iconify simple-icons--github size-[1.3rem] sm:size-[1.1rem]" aria-hidden="true"
+    <span
+      class="iconify simple-icons--github size-[1.3rem] sm:size-[1.1rem]"
+      aria-hidden="true"
     ></span>
     <span class="hidden sm:inline">Star</span>
   </span>
