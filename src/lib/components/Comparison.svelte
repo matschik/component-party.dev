@@ -285,9 +285,11 @@
       {#each headerFrameworks as framework (framework.id)}
         {#if framework}
           <button
-            title={frameworkIdsSelected.has(framework.id)
-              ? `Hide ${framework.title}`
-              : `Display ${framework.title}`}
+            title={
+              frameworkIdsSelected.has(framework.id)
+                ? `Hide ${framework.title}`
+                : `Display ${framework.title}`
+            }
             class={[
               "text-sm shrink-0 rounded border px-3 py-1 bg-gray-900 hover:bg-gray-800 transition-all mr-2",
               frameworkIdsSelected.has(framework.id)
@@ -338,7 +340,7 @@
                 data-testid="empty-state-message"
               >
                 <img src="/popper.svg" alt="Component Party logo" class="size-6" />
-                <span> Please select a framework to view framework's snippets </span>
+                <span>Please select a framework to view framework's snippets</span>
                 <img src="/popper.svg" alt="Component Party logo" class="size-6" />
               </p>
             </div>
@@ -353,11 +355,15 @@
                   data-testid={`section-${section.sectionId}`}
                 >
                   {section.title}
-                  <a href={"#" + section.sectionId} aria-hidden="true" tabindex="-1"> # </a>
+                  <a href={"#" + section.sectionId} aria-hidden="true" tabindex="-1">#</a>
                 </h2>
 
                 <div class="space-y-8 mt-2">
-                  {#each snippets.filter((s) => s.sectionId === section.sectionId) as snippet (snippet.snippetId)}
+                  {#each
+                    snippets.filter(
+                      (s) => s.sectionId === section.sectionId,
+                    ) as snippet (snippet.snippetId)
+                  }
                     {const snippetPathId = $derived(section.sectionId + "." + snippet.snippetId)}
                     {const upgradeDiff = $derived(activeUpgradeDiffs?.[snippet.snippetId])}
                     <div
@@ -385,7 +391,7 @@
                             {upgradeDiff.changed ? "Changed" : "Unchanged"}
                           </span>
                         {/if}
-                        <a href={"#" + snippetPathId} aria-hidden="true" tabindex="-1"> # </a>
+                        <a href={"#" + snippetPathId} aria-hidden="true" tabindex="-1">#</a>
                       </h3>
                       {#if upgradeDiff && !upgradeDiff.changed}
                         {const [olderId, newerId] = $derived(frameworkIdsSelectedArr)}
@@ -414,7 +420,9 @@
                                     aria-label={`Edit the ${version.title} code on GitHub`}
                                     data-testid={`edit-button-${versionId}-${snippet.snippetId}`}
                                   >
-                                    <span class="iconify ph--pencil size-4" aria-hidden="true"
+                                    <span
+                                      class="iconify ph--pencil size-4"
+                                      aria-hidden="true"
                                     ></span>
                                   </a>
                                 {/if}
@@ -486,7 +494,9 @@
                                           aria-label={`Open playground for ${framework.title}`}
                                           data-testid={`playground-button-${frameworkId}-${snippet.snippetId}`}
                                         >
-                                          <span class="iconify ph--play size-4" aria-hidden="true"
+                                          <span
+                                            class="iconify ph--play size-4"
+                                            aria-hidden="true"
                                           ></span>
                                         </a>
                                       {/if}
@@ -499,12 +509,16 @@
                                       <CodeEditor
                                         files={frameworkSnippet.files}
                                         snippetEditHref={frameworkSnippet.snippetEditHref}
-                                        removedLines={frameworkId === initialFrameworkIds[0]
-                                          ? upgradeDiff?.removedLines
-                                          : undefined}
-                                        addedLines={frameworkId === initialFrameworkIds[1]
-                                          ? upgradeDiff?.addedLines
-                                          : undefined}
+                                        removedLines={
+                                          frameworkId === initialFrameworkIds[0]
+                                            ? upgradeDiff?.removedLines
+                                            : undefined
+                                        }
+                                        addedLines={
+                                          frameworkId === initialFrameworkIds[1]
+                                            ? upgradeDiff?.addedLines
+                                            : undefined
+                                        }
                                         data-testid={`code-editor-${frameworkId}-${snippet.snippetId}`}
                                       />
                                     {:else}
@@ -524,7 +538,7 @@
                                               class="block text-lg mt-1 font-semibold space-x-1"
                                               data-testid="missing-snippet-message"
                                             >
-                                              <span> Help us to improve Component Party </span>
+                                              <span>Help us to improve Component Party</span>
                                               <img
                                                 src="/popper.svg"
                                                 alt="logo"

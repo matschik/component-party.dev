@@ -87,9 +87,9 @@
       <h1 class="text-3xl font-bold">{heading}</h1>
       {#if upgradeCounts}
         <p class="mt-3 text-gray-300">
-          The same components before and after: {data.titleA} on the left, {data.titleB} on the right.
-          {upgradeCounts.changed} of {upgradeCounts.total} examples change; removed lines are marked in
-          red, added lines in green.
+          The same components before and after: {data.titleA} on the left, {data.titleB} on the
+          right. {upgradeCounts.changed} of {upgradeCounts.total} examples change; removed lines are
+          marked in red, added lines in green.
         </p>
         {#if data.upgrade?.migrationGuideURL}
           <p class="mt-3">
@@ -105,8 +105,8 @@
         {/if}
       {:else}
         <p class="mt-3 text-gray-300">
-          {data.titleA} and {data.titleB} side by side: the same components written in both frameworks,
-          from reactivity and templating to lifecycle, composition and forms.
+          {data.titleA} and {data.titleB} side by side: the same components written in both
+          frameworks, from reactivity and templating to lifecycle, composition and forms.
         </p>
       {/if}
     </header>

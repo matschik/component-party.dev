@@ -4,7 +4,7 @@ allowBuilds:
   "@resvg/resvg-js": true
 
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
   vitest: 5.1.2
   yaml: ">=2.8.3"
   # Security floors for transitive dependencies.
@@ -15,8 +15,8 @@ overrides:
   "cross-spawn@>=7.0.0 <7.1.1": ^7.1.1
   "esbuild@<0.25.0": ^0.25.0
   "fflate@>=0.7.0 <0.7.5": ^0.7.5
-  "minimatch@>=7.0.0 <11.0.10": ^11.0.10
-  "ws@>=8.0.0 <8.23.0": 8.23.0
+  "minimatch@>=7.0.0 <11.0.30": ^11.0.30
+  "ws@>=8.0.0 <8.23.4": ^8.23.4
 
 # Deny the agent skills that these packages ship; the repository keeps its own setup.
 permissions:
