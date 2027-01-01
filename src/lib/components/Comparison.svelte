@@ -166,7 +166,9 @@
 
   async function navigateWithFrameworkSelection() {
     if (!browser) return;
-    const url = new URL(page.url.href);
+    // Start from the address bar, not page.url: the sidebar sets the section hash
+    // with history.pushState(), which SvelteKit does not reflect in page.url.
+    const url = new URL(window.location.href);
     if (frameworkIdsSelected.size === 0) {
       url.searchParams.delete(FRAMEWORK_IDS_FROM_URL_KEY);
     } else {
